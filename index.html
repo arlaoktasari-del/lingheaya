@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>selamat semester 2 aya linghe</title>
+    <style>
+        .heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    z-index: 999;
+    pointer-events: none;
+    animation: heartFall linear forwards;
+    }
+    @keyframes heartFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+        body {
+        /* Ganti 'latar-aya.jpg' dengan nama file foto backgroundmu */
+            background-image: url('lataraya.jpg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+/* Overlay tipis biar tulisan tetep kebaca (opsional) */
+            background-color: rgba(224, 242, 254, 0.7);
+            background-blend-mode: overlay;
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+    }
+
+        .floating-photos {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0; 
+        }
+
+        #halaman1, #halaman2 { position: relative; z-index: 10; }
+        #halaman1 { display: block; }
+        #halaman2 { display: none; padding-top: 20px; }
+
+        .dot {
+            width: 60px; height: 60px;
+            position: absolute;
+            bottom: -100px;
+            border-radius: 50%;
+            object-fit: cover;
+            opacity: 0.8;
+            border: 2px solid white;
+            animation: fly 10s infinite linear;
+        }
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .dot:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .dot:nth-child(2) { left: 30%; animation-delay: 2s; width: 80px; height: 80px; }
+        .dot:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .dot:nth-child(4) { left: 70%; animation-delay: 1s; width: 50px; height: 50px; }
+        .dot:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+        /* KOTAK PUTIH DENGAN ANIMASI POP-UP */
+        .kotak-ucapan {
+            border: 2px dashed #0ea5e9;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgb(247, 121, 219);
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        h1 { color: #0369a1; }
+        .btn-opening {
+            padding: 15px 30px;
+            font-size: 20px;
+            background-color: #0ea5e9;
+            color: rgb(255, 255, 255);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+            transition: 0.3s;
+        }
+        .btn-opening:hover { transform: scale(1.1); background-color: #0284c7; }
+
+        #bubblePesan { height: 50px; margin-bottom: 10px; }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-photos">
+        <img src="aya.jpg." class="dot">
+        <img src="aya.jpg." class="dot">
+        <img src="aya.jpg." class="dot">
+        <img src="aya.jpg." class="dot">
+        <img src="aya.jpg." class="dot">
+    </div>
+
+    <div id="halaman1">
+        <h1>Halo aya pacar zhang linghe...wle ✨</h1>
+        <p style="color: #0369a1;">tebak gue ada apa...</p>
+        <br>
+        <button class="btn-opening" onclick="bukaHalaman2()">Buka dong bos 😘</button>
+    </div>
+
+    <div id="halaman2">
+        <h1> 💕Selamat ulang tahun pacarnya linghe💕 </h1>
+        <h2 style="color: #0369a1;">Untuk: <span id="inputNama">aya</span></h2>
+        <h3 style="color: #0369a1;">Umur: <span id="inputUmur">19</span> tahun</h3>
+        <div id="bubblePesan"></div>
+        <button onclick="buatSurprise()" style="padding: 10px 20px; border-radius: 10px; border:none; background:#0ea5e9; color:white; font-weight:bold; cursor:pointer;">
+            Klik di Sini!
+        </button>
+        <br><br>
+        <div id="tempatTeks"></div>
+    </div>
+
+    <script>
+        function bukaHalaman2() {
+            document.getElementById("halaman1").style.display = "none";
+            document.getElementById("halaman2").style.display = "block";
+            document.body.style.display = "block";
+            document.body.style.height = "auto";
+            document.body.style.paddingTop = "50px";
+        }
+        function buatSurprise() {
+            let aya = document.getElementById("inputNama").innerText;
+            let umur = document.getElementById("inputUmur").innerText;
+            let kotakPesan = document.getElementById("tempatTeks");
+            let bubble = document.getElementById("bubblePesan");
+        hujanHati();
+        function hujanHati() {
+        const container = document.body;
+        for (let i = 0; i < 30; i++) { // Munculkan 30 hati
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '🌸😁'; // Bisa ganti jadi 💕 atau 🌸
+        
+        // Atur posisi acak
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // Kecepatan jatuh beda-beda
+        heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+        
+        container.appendChild(heart);
+        
+        // Hapus hati dari layar setelah animasi selesai biar gak berat
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+}
+            // BAGIAN YANG TADI TERPOTONG SUDAH DIPERBAIKI:
+            kotakPesan.innerHTML = `
+                <div class="kotak-ucapan">
+                    <h2>HBD Sayangku, ${aya}! 🌸</h2>
+                    <p>Gak kerasa ya udah umur ${umur} tahun. <br>
+                    Semoga sehat selalu, panjang umur, dan <br>
+                    tetap semangat semester 2-nya! ahaha love pacar linghe, <br>
+                    jangan lupain yang di SMA 💕</p>
+                </div>
+            `;
+
+            if (umur == "19") {
+                bubble.innerHTML = `
+                    <div style="background-color: #0ea5e9; color: white; padding: 10px 20px; 
+                                border-radius: 20px; display: inline-block;
+                                font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                                animation: bounce 0.5s infinite alternate;">
+                        Boom! 19 tahun buat Aya! 🎉
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
